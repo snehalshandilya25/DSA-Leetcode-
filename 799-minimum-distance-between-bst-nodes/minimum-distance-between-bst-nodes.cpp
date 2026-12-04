@@ -14,33 +14,31 @@
 
 class Solution {
 public:
-    int ans = INT_MAX;
-    int prev = -1;
-
-    void solve(TreeNode* root) {
-        if (root == NULL) {
-            return;
-        }
-
-        // Step 1: Left subtree
-        solve(root->left);
-
-        // Step 2: Current node
-        if (prev != -1) {
-            ans = min(ans, root->val - prev);
-        }
-
-        prev = root->val;
-
-        // Step 3: Right subtree
-        solve(root->right);
-    }
-
+  
+    TreeNode* prev=NULL;
     int minDiffInBST(TreeNode* root) {
-        ans = INT_MAX;
-        prev = -1;
+        int ans=INT_MAX;
 
-        solve(root);
+        if(root==NULL){
+            return INT_MAX;
+        }
+
+
+        if(root->left!=NULL){
+            int leftMin=minDiffInBST(root->left);
+            ans=min(ans,leftMin);
+        }
+
+
+        if(prev!=NULL){
+            ans=min(ans,root->val-prev->val);
+        }
+        prev=root;
+
+        if(root->right!=NULL){
+            int rightMin=minDiffInBST(root->right);
+            ans=min(ans,rightMin);
+        }
 
         return ans;
     }
